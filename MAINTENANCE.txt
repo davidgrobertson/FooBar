@@ -1,0 +1,65 @@
+Checklists of things to be done with each new release of SMDR, TSIL, and 3VIL:
+
+---------------------------------------------------------------------------
+For SMDR:
+
+1) Update CHANGELOG.txt with a new version number on the first line. 
+
+2) Update the version number in: 
+   README.txt lines 2 and 132
+   src/smdr_build.h line 7
+
+3) Update the 3vil* and tsil* directories if necessary. (See below.)
+  
+4) Create an updated version of src/smdr_pdg.h with the latest benchmark
+   inputs. Also, archive it as src/smdr_pdg_20<nn>.h where nn is the year.
+
+5) Follow the procedure in benchmark_data/README.txt (using the same input 
+   data as in src/smdr_pdg.h) to create an updated version of 
+   benchmark_data/ReferenceModel.dat
+   Also, archive it as benchmark_data/ReferenceModel_20<nn>.dat
+
+6) make, and ensure that calc_all and calc_fit (and everything else) still 
+   compiles and runs
+
+7) make clean 
+
+8) Don't create the .tar.gz file on a Mac, because of all of the stupid 
+   hidden ._* files. Delete any hidden ._* files that may be there.
+
+---------------------------------------------------------------------------
+For TSIL:
+
+1) Update CHANGELOG.txt with a new version number on the first line. 
+
+2) Update version number in: 
+   README.txt line 72
+   tsil.h line 1
+   tsil_cpp.h line 1
+
+3) make, and run ./tsil 1 2 3 4 5 6 7 to make sure it still works.
+   Then run ./tsil.tst TestData/* > foo.txt to make sure results are
+   acceptable.
+
+4) make clean. Delete foo.txt if it is there.
+
+5) Don't create the .tar.gz file on a Mac, because of all of the stupid 
+   hidden ._* files. Delete any hidden ._* files that may be there. 
+
+---------------------------------------------------------------------------
+For 3VIL:
+
+1) Update CHANGELOG.txt with a new version number on the first line. 
+
+2) Update version number in: 
+   README.txt line 73
+   3vil.h line 1
+   3vil_cpp.h line 1
+
+3) make, and run ./3vil 1 2 3 4 5 6 7 to make sure it still works.
+   Then do make tests to make sure results are acceptable.
+
+4) make clean.
+
+5) Don't create the .tar.gz file on a Mac, because of all of the stupid 
+   hidden ._* files. Delete any hidden ._* files that may be there. 
